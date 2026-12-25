@@ -1,3 +1,0 @@
-/data/source/bevnet/bevdet_yutong/bevdet-tensorrt-cpp-master/CMakeFiles/CMakeTmp/CMakeFiles/rebuild_cache.dir
-/data/source/bevnet/bevdet_yutong/bevdet-tensorrt-cpp-master/CMakeFiles/CMakeTmp/CMakeFiles/edit_cache.dir
-/data/source/bevnet/bevdet_yutong/bevdet-tensorrt-cpp-master/CMakeFiles/CMakeTmp/CMakeFiles/cmTC_b2a24.dir

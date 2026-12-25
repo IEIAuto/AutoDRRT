@@ -1,0 +1,6 @@
+---
+- name: Report Horizon J6 SDK setup placeholder
+  ansible.builtin.debug:
+    msg: >-
+      TODO: Populate Horizon Journey 6 (J6) toolchain / BPU runtime / BSP
+      installation tasks (target={{ autodrrt_target }}, sdk={{ j6_sdk_version | default('TBD') }})

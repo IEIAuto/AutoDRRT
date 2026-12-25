@@ -1,0 +1,35 @@
+---
+- name: Display target base environment configuration
+  ansible.builtin.debug:
+    msg: >-
+      Configuring base environment: platform={{ autodrrt_platform }},
+      target={{ autodrrt_target }}, ros_distro={{ ros_distro }},
+      rmw={{ autodrrt_rmw }}
+
+- name: Ensure core build & ROS 2 prerequisites are installed
+  ansible.builtin.apt:
+    name:
+      - build-essential
+      - cmake
+      - curl
+      - gnupg
+      - lsb-release
+      - software-properties-common
+    state: present
+
+- name: Configure CycloneDDS RMW package (when selected)
+  ansible.builtin.apt:
+    name: "ros-{{ ros_distro }}-rmw-cyclonedds-cpp"
+    state: present
+  when: autodrrt_rmw == "cyclonedds"
+
+- name: Configure FastDDS RMW package (when selected)
+  ansible.builtin.apt:
+    name: "ros-{{ ros_distro }}-rmw-fastrtps-cpp"
+    state: present
+  when: autodrrt_rmw == "fastdds"
+
+- name: CyberRT middleware hook (placeholder for board/custom deployment)
+  ansible.builtin.debug:
+    msg: "TODO: Add CyberRT installation/configuration tasks for {{ autodrrt_platform }}/{{ autodrrt_target }}"
+  when: autodrrt_rmw == "cyberrt"

@@ -3,11 +3,57 @@
   <img src="https://komarev.com/ghpvc/?username=IEIAuto-AutoDRRT&label=Views&color=brightgreen">
   <img src="https://img.shields.io/github/followers/IEIAuto?style=flat&label=Followers&color=blueviolet">
   <img src="https://img.shields.io/github/languages/top/IEIAuto/AutoDRRT?style=flat&color=blue">
-  <a href='https://github.com/MShawon/github-clone-count-badge'><img alt='GitHub Clones' src='https://img.shields.io/badge/dynamic/json?color=success&label=Clone&query=count&url=https://gist.githubusercontent.com/IEIAuto/4e49b2dd6dcd75c169ea850bec2dca1b/raw/clone.json&logo=github'></a>
+  <a href='https://github.com/MShawon/github-clone-count-badge'><img alt='GitHub Clones' src='https://img.shields.io/badge/dynamic/json?color=success&label=Clone&query=count&url=https://gist.githubusercontent.com/IEIAuto-admin/4e49b2dd6dcd75c169ea850bec2dca1b/raw/clone.json&logo=github'></a>
   <img src="https://img.shields.io/github/last-commit/IEIAuto/AutoDRRT?style=flat&label=Last%20Update&color=blueviolet">
 </p>
 
 AutoDRRT is an autonomous driving framework developed based on the [Autoware open-source framework](https://github.com/autowarefoundation/autoware/tree/main), with targeted optimizations for the onboard domain controller. These optimizations enhance the framework's real-time performance, distributability, and fault tolerance. A set of tools is provided to facilitate users in making use of these new features more easily. This framework is built upon the Robot Operating System 2 (ROS2). It encompasses all necessary functionalities from localization and target detection to path planning and control, striving to lower the entry barrier and aiming to involve as many individuals and organizations as possible in the open innovation of autonomous driving technology.
+
+## Multi-Repository Architecture (v4.0 — `vcs2l` + `Ansible`)
+
+Starting from v4.0, `IEIAuto/AutoDRRT` adopts a lightweight **meta-repository** layout powered by [`vcs2l`](https://github.com/ros-infrastructure/vcs2l) and **Ansible** (aligned with Autoware), enabling modular team ownership and multi-platform builds across **Orin/Thor** and **Horizon Journey 6 (J6)** (`x86` & `board`).
+
+> **Looking for the legacy V3.0 monolithic repository?** Check out branch [`release/3.0`](https://github.com/IEIAuto/AutoDRRT/tree/release/3.0) or tag [`v3.0.0`](https://github.com/IEIAuto/AutoDRRT/tree/v3.0.0).
+
+### Module Repositories & Ownership
+
+| Layer | Repository | Maintainer Team | Description |
+| :--- | :--- | :--- | :--- |
+| **Meta-Repo** | [`IEIAuto/AutoDRRT`](https://github.com/IEIAuto/AutoDRRT) | `@IEIAuto/maintainers` | `.repos` manifests, Ansible playbooks, docs, release orchestration |
+| **Base / Core** | [`IEIAuto/autodrrt_core`](https://github.com/IEIAuto/autodrrt_core) | `@IEIAuto/core-owners` | Core messages, common libraries, launch orchestration, optimized ROS 2 middleware |
+| **Application** | [`IEIAuto/autodrrt_application`](https://github.com/IEIAuto/autodrrt_application) | `@IEIAuto/app-owners` | Perception (BEVDet / VLA / Autoware), localization, mapping, planning, control |
+| **Scene** | [`IEIAuto/autodrrt_scene`](https://github.com/IEIAuto/autodrrt_scene) | `@IEIAuto/scene-owners` | Vehicle configurations, sensor kits, and scene parameters |
+| **Accel · Infer** | [`IEIAuto/autodrrt_infer`](https://github.com/IEIAuto/autodrrt_infer) | `@IEIAuto/infer-owners` | Heterogeneous inference acceleration (`GeneralAccelerator`, `pth_qdq`) |
+| **Accel · Comm** | [`IEIAuto/autodrrt_comm`](https://github.com/IEIAuto/autodrrt_comm) | `@IEIAuto/comm-owners` | High-performance communication (`comm_lib`, `dma_transfer`, `gpudirect-dds`) |
+| **Accel · Sched** | [`IEIAuto/autodrrt_sched`](https://github.com/IEIAuto/autodrrt_sched) | `@IEIAuto/sched-owners` | Distributed scheduling, CPU pinning, custom ROS 2 component containers |
+| **Drivers** | [`IEIAuto/autodrrt_driver`](https://github.com/IEIAuto/autodrrt_driver) | `@IEIAuto/driver-owners` | Camera, LiDAR, Radar, IMU, CAN, serial, and HIL drivers |
+| **Dev Tools** | [`IEIAuto/autodrrt_tools`](https://github.com/IEIAuto/autodrrt_tools) | `@IEIAuto/tools-owners` | Calibration, auto/manual annotation, map conversion, V2X, monitor, edge deploy |
+| **J6 Platform** | [`IEIAuto/autodrrt_j6`](https://github.com/IEIAuto/autodrrt_j6) | `@IEIAuto/j6-owners` | Horizon Journey 6 (J6) platform adaptation, drivers, and acceleration |
+
+### Quick Start (v4.0)
+
+```bash
+# 1. Clone the meta-repository
+git clone https://github.com/IEIAuto/AutoDRRT.git
+cd AutoDRRT
+
+# 2. Install vcs2l, Ansible, and platform dependencies (orin_thor | j6, board | x86)
+./setup-dev-env.sh --platform orin_thor --target board
+
+# 3. Import module repositories into src/ via vcs2l
+./scripts/import_repos.sh --platform orin_thor --target board
+# Add --with-third-party if you also need upstream third-party repositories (autoware_launch, nebula, etc.)
+
+# 4. Build workspace
+colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=Off
+```
+
+Daily sync across all imported repositories:
+```bash
+git pull
+vcs pull src
+vcs status src
+```
 
 ## Key Updates(v3.0)
 

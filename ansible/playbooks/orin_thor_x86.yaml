@@ -1,0 +1,18 @@
+---
+- name: Setup AutoDRRT 4.0 Environment (Orin/Thor - x86 Dev/Sim)
+  hosts: localhost
+  become: true
+  vars:
+    autodrrt_platform: orin_thor
+    autodrrt_target: x86
+    ros_distro: humble
+    autodrrt_rmw: cyclonedds
+  roles:
+    - role: vcs2l
+      tags: [vcs2l]
+    - role: base_env
+      tags: [base_env]
+    - role: cuda_trt
+      tags: [cuda_trt]
+    - role: dev_tools
+      tags: [dev_tools]

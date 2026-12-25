@@ -1,0 +1,14 @@
+# Orin/Thor performance acceleration layer (shared by x86 dev/sim and board targets)
+repositories:
+  accel/autodrrt_infer:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_infer.git
+    version: main
+  accel/autodrrt_comm:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_comm.git
+    version: main
+  accel/autodrrt_sched:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_sched.git
+    version: main

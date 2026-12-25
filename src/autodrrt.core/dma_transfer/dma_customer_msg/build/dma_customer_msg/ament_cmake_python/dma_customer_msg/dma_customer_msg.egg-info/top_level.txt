@@ -1,1 +1,0 @@
-dma_customer_msg

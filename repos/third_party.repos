@@ -1,0 +1,64 @@
+# Third-party upstream repositories replacing the legacy orphaned gitlinks from V3.0.
+# Verify upstream URLs and pin to exact release tags/SHAs before release/4.0.
+repositories:
+  # --- Scene / Launch & Vehicle Kits (previously orphaned gitlinks under src/autodrrt.scene) ---
+  third_party/launcher/autoware_launch:
+    type: git
+    url: https://github.com/autowarefoundation/autoware_launch.git
+    version: 76b1114876dc37f00e4984f656629746b0cc3be3
+  third_party/param/autoware_individual_params:
+    type: git
+    url: https://github.com/autowarefoundation/autoware_individual_params.git
+    version: bfc7e159cb040f2abcf39954ede326ecebd86749
+  third_party/sensor_kit/sample_sensor_kit_launch:
+    type: git
+    url: https://github.com/autowarefoundation/sample_sensor_kit_launch.git
+    version: 5ccd754fde6a39d8ddb3a8ee2f0f0e8be540f6a5
+  third_party/sensor_kit/awsim_sensor_kit_launch:
+    type: git
+    url: https://github.com/tier4/awsim_sensor_kit_launch.git
+    version: 89b3dd4293e8e82786f6476441cf5e14014cbe7d
+  third_party/vehicle/sample_vehicle_launch:
+    type: git
+    url: https://github.com/autowarefoundation/sample_vehicle_launch.git
+    version: 627068935b12ec6d6121e6a1b885e31d564b04c5
+  third_party/vehicle/pacmod_interface:
+    type: git
+    url: https://github.com/tier4/pacmod_interface.git
+    version: f3690802c12d1f6335df9f9d695f594ddbac04c6
+  third_party/sensor_component/nebula:
+    type: git
+    url: https://github.com/tier4/nebula.git
+    version: 73a1e1b9daacab4dc16774f63420e0e9be630bc6
+  third_party/sensor_component/sensor_component_description:
+    type: git
+    url: https://github.com/tier4/sensor_component_description.git
+    version: a6a628186b124bc1af73c4f48a6dcd4b441391d3
+  third_party/sensor_component/tamagawa_imu_driver:
+    type: git
+    url: https://github.com/tier4/tamagawa_imu_driver.git
+    version: de4bf6be79aa2968cf2f62e0ebe1ff8a5797e6ad
+  third_party/sensor_component/transport_drivers:
+    type: git
+    url: https://github.com/ros-drivers/transport_drivers.git
+    version: 5b007e205b60ff3e3f340804dabaccea69f6a917
+
+  # --- Hardware Drivers (previously orphaned gitlinks under src/autodrrt.driver) ---
+  third_party/driver/rslidar_msg:
+    type: git
+    url: https://github.com/RoboSense-LiDAR/rslidar_msg.git
+    version: fe8a95cb242bd294cc3d5e3422f2093fb49a56ee
+  third_party/driver/rslidar_sdk:
+    type: git
+    url: https://github.com/RoboSense-LiDAR/rslidar_sdk.git
+    version: d9dc998a92991a99c5609778691cf3cd47226113
+
+  # --- Optional Perception / Isaac ROS Dependencies (enable when needed) ---
+  # third_party/perception/mmdetection3d:
+  #   type: git
+  #   url: https://github.com/open-mmlab/mmdetection3d.git
+  #   version: 5c8b94c26997c0946ac095d34bb51738ca357953
+  # third_party/driver/isaac_ros_common:
+  #   type: git
+  #   url: https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_common.git
+  #   version: a30370273cd1db2d5100ecaa386e3b35c2910f3d

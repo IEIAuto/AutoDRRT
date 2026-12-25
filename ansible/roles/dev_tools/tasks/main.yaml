@@ -1,0 +1,15 @@
+---
+- name: Install colcon, rosdep, and developer tools
+  ansible.builtin.apt:
+    name:
+      - python3-colcon-common-extensions
+      - python3-rosdep
+      - geographiclib-tools
+    state: present
+
+- name: Install pre-commit and gdown
+  ansible.builtin.pip:
+    name:
+      - pre-commit
+      - gdown
+    state: present

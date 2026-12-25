@@ -1,0 +1,7 @@
+# Horizon J6 x86 development / simulation adaptation layer
+# Uncomment entries once J6 x86 packages are pushed to IEIAuto/autodrrt_j6
+repositories:
+  platform/j6/autodrrt_j6:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_j6.git
+    version: main
