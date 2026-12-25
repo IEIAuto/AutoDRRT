@@ -3,4 +3,4 @@ repositories:
   driver/autodrrt_driver:
     type: git
     url: https://github.com/IEIAuto/autodrrt_driver.git
-    version: main
+    version: v4.0.0

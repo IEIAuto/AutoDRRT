@@ -3,12 +3,12 @@ repositories:
   accel/autodrrt_infer:
     type: git
     url: https://github.com/IEIAuto/autodrrt_infer.git
-    version: main
+    version: v4.0.0
   accel/autodrrt_comm:
     type: git
     url: https://github.com/IEIAuto/autodrrt_comm.git
-    version: main
+    version: v4.0.0
   accel/autodrrt_sched:
     type: git
     url: https://github.com/IEIAuto/autodrrt_sched.git
-    version: main
+    version: v4.0.0

@@ -4,4 +4,4 @@ repositories:
   platform/j6/autodrrt_j6:
     type: git
     url: https://github.com/IEIAuto/autodrrt_j6.git
-    version: main
+    version: v4.0.0

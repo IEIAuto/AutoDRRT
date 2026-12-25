@@ -4,19 +4,19 @@ repositories:
   core/autodrrt_core:
     type: git
     url: https://github.com/IEIAuto/autodrrt_core.git
-    version: main
+    version: v4.0.0
   application/autodrrt_application:
     type: git
     url: https://github.com/IEIAuto/autodrrt_application.git
-    version: main
+    version: v4.0.0
   scene/autodrrt_scene:
     type: git
     url: https://github.com/IEIAuto/autodrrt_scene.git
-    version: main
+    version: v4.0.0
   tools/autodrrt_tools:
     type: git
     url: https://github.com/IEIAuto/autodrrt_tools.git
-    version: main
+    version: v4.0.0
   # Optional future platform-agnostic common library (maps to 架构图 src/lib):
   # lib/autodrrt_lib:
   #   type: git

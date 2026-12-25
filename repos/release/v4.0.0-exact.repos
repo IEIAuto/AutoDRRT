@@ -1,0 +1,39 @@
+# Exact commit SHA lockfile for AutoDRRT v4.0.0 (all 9 IEIAuto module repositories)
+# Usage: vcs import src < repos/release/v4.0.0-exact.repos
+repositories:
+  core/autodrrt_core:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_core.git
+    version: 020d5f4f48f4ad3acd167665b0271ec7f997722b
+  application/autodrrt_application:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_application.git
+    version: a80a171639bea5e30ecd10db6203e5c6339af5fd
+  scene/autodrrt_scene:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_scene.git
+    version: c8cefa27257556eda5d7ac643083004402e38143
+  accel/autodrrt_infer:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_infer.git
+    version: c2ab132d365e2829ef7760da3f4d53a3059c8d15
+  accel/autodrrt_comm:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_comm.git
+    version: 6d65e5105e65321881ca9100acda64513b3ce6f6
+  accel/autodrrt_sched:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_sched.git
+    version: aff5d57cd7b32bd1d266dd5dd9fd71911ce37e3f
+  driver/autodrrt_driver:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_driver.git
+    version: 7967ab041b2beb51672bdc49f5dc754155c8d2d7
+  tools/autodrrt_tools:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_tools.git
+    version: e0574e8d3f9e2303a9948471a905f35150bdd852
+  platform/j6/autodrrt_j6:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_j6.git
+    version: fea3811a73d32c9e71332b169b3545464af71ea7

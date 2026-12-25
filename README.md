@@ -33,8 +33,8 @@ Starting from v4.0, `IEIAuto/AutoDRRT` adopts a lightweight **meta-repository** 
 ### Quick Start (v4.0)
 
 ```bash
-# 1. Clone the meta-repository
-git clone https://github.com/IEIAuto/AutoDRRT.git
+# 1. Clone the meta-repository (v4.0 release branch)
+git clone -b release/4.0 https://github.com/IEIAuto/AutoDRRT.git
 cd AutoDRRT
 
 # 2. Install vcs2l, Ansible, and platform dependencies (orin_thor | j6, board | x86)
