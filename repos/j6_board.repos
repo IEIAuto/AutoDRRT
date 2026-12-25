@@ -1,0 +1,7 @@
+# Horizon J6 on-board drivers & board-specific adaptation (imported on top of j6_x86.repos)
+# Add J6-specific driver/accel repositories here as they are split out.
+repositories:
+  driver/autodrrt_driver:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_driver.git
+    version: main

@@ -1,0 +1,18 @@
+---
+- name: Setup AutoDRRT 4.0 Environment (Horizon J6 - On-Board)
+  hosts: localhost
+  become: true
+  vars:
+    autodrrt_platform: j6
+    autodrrt_target: board
+    ros_distro: humble
+    autodrrt_rmw: fastdds
+  roles:
+    - role: vcs2l
+      tags: [vcs2l]
+    - role: base_env
+      tags: [base_env]
+    - role: j6_sdk
+      tags: [j6_sdk]
+    - role: dev_tools
+      tags: [dev_tools]

@@ -1,0 +1,6 @@
+# Orin/Thor on-board hardware drivers (imported on top of common.repos + orin_thor_x86.repos)
+repositories:
+  driver/autodrrt_driver:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_driver.git
+    version: main

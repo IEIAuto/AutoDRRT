@@ -1,0 +1,24 @@
+# Platform-agnostic core, application, scene, and developer tool repositories
+# For release/4.0, lock `version` to `v4.0.0` or export exact SHAs via `vcs export --exact`.
+repositories:
+  core/autodrrt_core:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_core.git
+    version: main
+  application/autodrrt_application:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_application.git
+    version: main
+  scene/autodrrt_scene:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_scene.git
+    version: main
+  tools/autodrrt_tools:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_tools.git
+    version: main
+  # Optional future platform-agnostic common library (maps to 架构图 src/lib):
+  # lib/autodrrt_lib:
+  #   type: git
+  #   url: https://github.com/IEIAuto/autodrrt_lib.git
+  #   version: main

@@ -1,0 +1,82 @@
+name: Validate vcs2l .repos files
+
+on:
+  pull_request:
+    paths:
+      - "repos/**"
+      - "scripts/import_repos.sh"
+      - ".github/workflows/check-repos.yml"
+  push:
+    branches:
+      - main
+      - "release/*"
+    paths:
+      - "repos/**"
+
+jobs:
+  validate-repos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout meta-repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyYAML and vcs2l
+        run: pip install pyyaml vcs2l
+
+      - name: Validate YAML schema and required fields
+        run: |
+          python3 - << 'EOF'
+          import glob, sys, yaml
+
+          errors = []
+          files = sorted(glob.glob("repos/**/*.repos", recursive=True))
+          if not files:
+              errors.append("No .repos files found under repos/")
+
+          for path in files:
+              try:
+                  with open(path, "r", encoding="utf-8") as f:
+                      data = yaml.safe_load(f)
+              except Exception as e:
+                  errors.append(f"{path}: YAML parse error: {e}")
+                  continue
+
+              if not isinstance(data, dict) or "repositories" not in data:
+                  errors.append(f"{path}: missing top-level 'repositories' key")
+                  continue
+
+              repos = data["repositories"]
+              if repos is None:
+                  continue  # Empty placeholder .repos is allowed
+              if not isinstance(repos, dict):
+                  errors.append(f"{path}: 'repositories' must be a mapping")
+                  continue
+
+              for target, cfg in repos.items():
+                  if not isinstance(cfg, dict):
+                      errors.append(f"{path} [{target}]: entry must be a mapping")
+                      continue
+                  for req in ("type", "url", "version"):
+                      if not cfg.get(req):
+                          errors.append(f"{path} [{target}]: missing '{req}'")
+                  if cfg.get("type") != "git":
+                      errors.append(f"{path} [{target}]: unsupported type '{cfg.get('type')}'")
+                  url = str(cfg.get("url", ""))
+                  if "@" in url and "https://" in url:
+                      errors.append(f"{path} [{target}]: URL appears to embed credentials")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"Validated {len(files)} .repos files successfully.")
+          EOF
+
+      - name: Shellcheck scripts
+        run: |
+          bash -n setup-dev-env.sh
+          bash -n scripts/import_repos.sh

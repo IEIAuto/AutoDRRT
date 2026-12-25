@@ -11,74 +11,91 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      - name: Authenticate with GitHub CLI using GH_TOKEN
-        run: echo "${{ secrets.GH_TOKEN }}" | gh auth login --with-token
+      - name: Authenticate with GitHub CLI and resolve token owner
+        id: auth
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "GH_TOKEN secret is not configured; skipping clone count update."
+            echo "SKIP=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          owner=$(gh api user -q .login)
+          echo "OWNER=$owner" >> "$GITHUB_OUTPUT"
+          echo "SKIP=false" >> "$GITHUB_OUTPUT"
 
       - name: Parse latest clone count
+        if: steps.auth.outputs.SKIP != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
         run: |
-          curl --user "${{ github.actor }}:${{ secrets.GH_TOKEN }}" \
-            -H "Accept: application/vnd.github.v3+json" \
-            https://api.github.com/repos/${{ github.repository }}/traffic/clones \
+          curl -sf -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/traffic/clones" \
             > clone.json
 
-      - name: Create gist and download previous count
+      - name: Fetch previous clone count from Gist
+        if: steps.auth.outputs.SKIP != 'true'
         id: set_id
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GIST_VAL: ${{ secrets.GIST_ID }}
+          GIST_OWNER: ${{ steps.auth.outputs.OWNER }}
         run: |
-          if gh secret list | grep -q "GIST_ID"; then
-              echo "GIST_ID found"
-              echo "GIST=${{ secrets.GIST_ID }}" >> $GITHUB_OUTPUT
-              GIST_VAL=${{ secrets.GIST_ID }}
-              curl -s https://gist.githubusercontent.com/${{ github.actor }}/$GIST_VAL/raw/clone.json > clone_before.json
-              if cat clone_before.json | grep -q '404: Not Found'; then
-                echo "GIST_ID not valid anymore. Creating another gist..."
-                gist_id=$(gh gist create clone.json | awk -F / '{print $NF}')
-                echo $gist_id | gh secret set GIST_ID
-                echo "GIST=$gist_id" >> $GITHUB_OUTPUT
-                cp clone.json clone_before.json
-              fi
-          else
-              echo "GIST_ID not found. Creating a gist..."
+          if [ -n "$GIST_VAL" ]; then
+            echo "GIST=$GIST_VAL" >> "$GITHUB_OUTPUT"
+            curl -s "https://gist.githubusercontent.com/${GIST_OWNER}/${GIST_VAL}/raw/clone.json" > clone_before.json
+            if grep -q '404: Not Found' clone_before.json; then
+              echo "GIST_ID not valid anymore; creating a new gist..."
               gist_id=$(gh gist create clone.json | awk -F / '{print $NF}')
-              echo $gist_id | gh secret set GIST_ID
-              echo "GIST=$gist_id" >> $GITHUB_OUTPUT
+              echo "$gist_id" | gh secret set GIST_ID
+              echo "GIST=$gist_id" >> "$GITHUB_OUTPUT"
               cp clone.json clone_before.json
+            fi
+          else
+            echo "GIST_ID not found; creating a new gist..."
+            gist_id=$(gh gist create clone.json | awk -F / '{print $NF}')
+            echo "$gist_id" | gh secret set GIST_ID
+            echo "GIST=$gist_id" >> "$GITHUB_OUTPUT"
+            cp clone.json clone_before.json
           fi
 
       - name: Update clone.json
+        if: steps.auth.outputs.SKIP != 'true'
         run: |
-          curl https://raw.githubusercontent.com/MShawon/github-clone-count-badge/master/main.py > main.py
+          curl -sf https://raw.githubusercontent.com/MShawon/github-clone-count-badge/master/main.py > main.py
           python3 main.py
 
       - name: Update gist with latest count
+        if: steps.auth.outputs.SKIP != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GIST_ID_OUT: ${{ steps.set_id.outputs.GIST }}
         run: |
-          content=$(sed -e 's/\\/\\\\/g' -e 's/\t/\\t/g' -e 's/\"/\\"/g' -e 's/\r//g' "clone.json" | sed -E ':a;N;$!ba;s/\r{0,1}\n/\\n/g')
-          echo '{"description": "${{ github.repository }} clone statistics", "files": {"clone.json": {"content": "'"$content"'"}}}' > post_clone.json
-          curl -s -X PATCH \
-            --user "${{ github.actor }}:${{ secrets.GH_TOKEN }}" \
-            -H "Content-Type: application/json" \
-            -d @post_clone.json https://api.github.com/gists/${{ steps.set_id.outputs.GIST }} > /dev/null 2>&1
+          python3 - << 'EOF'
+          import json, os, urllib.request
 
-      - name: Create and Push CLONE.md
-        run: |
-          if [ ! -f CLONE.md ]; then
-            shields="https://img.shields.io/badge/dynamic/json?color=success&label=Clone&query=count&url="
-            url="https://gist.githubusercontent.com/${{ github.actor }}/${{ steps.set_id.outputs.GIST }}/raw/clone.json"
-            repo="https://github.com/MShawon/github-clone-count-badge"
-            echo '' > CLONE.md
-            echo '**Markdown**' >> CLONE.md
-            echo '```markdown' >> CLONE.md
-            echo "[![GitHub Clones]($shields$url&logo=github)]($repo)" >> CLONE.md
-            echo '```' >> CLONE.md
-            echo '**HTML**' >> CLONE.md
-            echo '```html' >> CLONE.md
-            echo "<a href='$repo'><img alt='GitHub Clones' src='$shields$url&logo=github'></a>" >> CLONE.md
-            echo '```' >> CLONE.md
-            
-            git config --global user.name "GitHub Action"
-            git config --global user.email "action@github.com"
-            git add CLONE.md
-            git commit -m "create clone count badge"
-            git push origin HEAD
-          fi
+          with open("clone.json", "r", encoding="utf-8") as f:
+              content = f.read()
+
+          payload = json.dumps({
+              "description": f"{os.environ['GITHUB_REPOSITORY']} clone statistics",
+              "files": {"clone.json": {"content": content}},
+          }).encode("utf-8")
+
+          req = urllib.request.Request(
+              f"https://api.github.com/gists/{os.environ['GIST_ID_OUT']}",
+              data=payload,
+              method="PATCH",
+              headers={
+                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+              },
+          )
+          with urllib.request.urlopen(req) as resp:
+              print("Gist updated:", resp.status)
+          EOF

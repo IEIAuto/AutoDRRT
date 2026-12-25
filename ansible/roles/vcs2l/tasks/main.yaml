@@ -1,0 +1,14 @@
+---
+- name: Ensure base packages for vcs2l are present
+  ansible.builtin.apt:
+    name:
+      - git
+      - python3-pip
+      - python3-yaml
+    state: present
+    update_cache: true
+
+- name: Install vcs2l (vcstool successor)
+  ansible.builtin.pip:
+    name: vcs2l
+    state: present

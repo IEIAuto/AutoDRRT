@@ -1,0 +1,28 @@
+# Multi-repo workspace populated by vcs2l (never commit cloned sub-repos)
+/src/*
+!/src/.gitkeep
+
+# ROS 2 / colcon build outputs
+/build/
+/install/
+/log/
+
+# Python / CMake / IDE caches
+__pycache__/
+*.py[cod]
+*.so
+*.o
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Model weights & runtime logs
+/data/
+/logs/
+*.engine
+*.onnx
+*.pth
+*.pcd
+*.db3

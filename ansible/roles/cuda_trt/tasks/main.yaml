@@ -1,0 +1,20 @@
+---
+- name: Check existing CUDA / TensorRT installation on Orin/Thor
+  ansible.builtin.debug:
+    msg: >-
+      Orin/Thor GPU stack target: CUDA={{ cuda_version | default('system') }},
+      TensorRT={{ tensorrt_version | default('system') }},
+      mode={{ autodrrt_target }}
+
+# On Orin/Thor board targets (JetPack / Thor BSP), CUDA & TensorRT are typically
+# pre-installed via NVIDIA L4T/BSP; on x86 targets, migrate the apt/keyring tasks
+# from legacy docs/en/source_Installation.md here.
+- name: Verify nvcc availability (non-fatal during skeleton validation)
+  ansible.builtin.command: which nvcc
+  register: nvcc_check
+  changed_when: false
+  failed_when: false
+
+- name: Report nvcc status
+  ansible.builtin.debug:
+    msg: "{{ 'Found nvcc at ' + nvcc_check.stdout if nvcc_check.rc == 0 else 'nvcc not found (install CUDA/JetPack or configure x86 CUDA repo tasks)' }}"
