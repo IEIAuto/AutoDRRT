@@ -20,15 +20,16 @@ Starting from v4.0, `IEIAuto/AutoDRRT` adopts a lightweight **meta-repository** 
 | Layer | Repository | Maintainer Team | Description |
 | :--- | :--- | :--- | :--- |
 | **Meta-Repo** | [`IEIAuto/AutoDRRT`](https://github.com/IEIAuto/AutoDRRT) | `@IEIAuto/maintainers` | `.repos` manifests, Ansible playbooks, docs, release orchestration |
-| **Base / Core** | [`IEIAuto/autodrrt_core`](https://github.com/IEIAuto/autodrrt_core) | `@IEIAuto/core-owners` | Core messages, common libraries, launch orchestration, optimized ROS 2 middleware |
-| **Application** | [`IEIAuto/autodrrt_application`](https://github.com/IEIAuto/autodrrt_application) | `@IEIAuto/app-owners` | Perception (BEVDet / VLA / Autoware), localization, mapping, planning, control |
-| **Scene** | [`IEIAuto/autodrrt_scene`](https://github.com/IEIAuto/autodrrt_scene) | `@IEIAuto/scene-owners` | Vehicle configurations, sensor kits, and scene parameters |
-| **Accel · Infer** | [`IEIAuto/autodrrt_infer`](https://github.com/IEIAuto/autodrrt_infer) | `@IEIAuto/infer-owners` | Heterogeneous inference acceleration (`GeneralAccelerator`, `pth_qdq`) |
-| **Accel · Comm** | [`IEIAuto/autodrrt_comm`](https://github.com/IEIAuto/autodrrt_comm) | `@IEIAuto/comm-owners` | High-performance communication (`comm_lib`, `dma_transfer`, `gpudirect-dds`) |
-| **Accel · Sched** | [`IEIAuto/autodrrt_sched`](https://github.com/IEIAuto/autodrrt_sched) | `@IEIAuto/sched-owners` | Distributed scheduling, CPU pinning, custom ROS 2 component containers |
-| **Drivers** | [`IEIAuto/autodrrt_driver`](https://github.com/IEIAuto/autodrrt_driver) | `@IEIAuto/driver-owners` | Camera, LiDAR, Radar, IMU, CAN, serial, and HIL drivers |
-| **Dev Tools** | [`IEIAuto/autodrrt_tools`](https://github.com/IEIAuto/autodrrt_tools) | `@IEIAuto/tools-owners` | Calibration, auto/manual annotation, map conversion, V2X, monitor, edge deploy |
-| **J6 Platform** | [`IEIAuto/autodrrt_j6`](https://github.com/IEIAuto/autodrrt_j6) | `@IEIAuto/j6-owners` | Horizon Journey 6 (J6) platform adaptation, drivers, and acceleration |
+| **Base / Core** | [`IEIAuto/autodrrt_core`](https://github.com/IEIAuto/autodrrt_core) | `@IEIAuto/maintainers` | Core messages, common libraries, launch orchestration, optimized ROS 2 middleware |
+| **Middleware** | [`IEIAuto/autodrrt_middleware`](https://github.com/IEIAuto/autodrrt_middleware) | `@IEIAuto/maintainers` | Shared middleware runtime distributions (`cyberrt_host` standalone Cyber RT) |
+| **Application** | [`IEIAuto/autodrrt_application`](https://github.com/IEIAuto/autodrrt_application) | `@IEIAuto/maintainers` | Perception (BEVDet / VLA / Autoware), localization, mapping, planning, control |
+| **Scene** | [`IEIAuto/autodrrt_scene`](https://github.com/IEIAuto/autodrrt_scene) | `@IEIAuto/maintainers` | Vehicle configurations, sensor kits, and scene parameters |
+| **Accel · Infer** | [`IEIAuto/autodrrt_infer`](https://github.com/IEIAuto/autodrrt_infer) | `@IEIAuto/maintainers` | Heterogeneous inference acceleration (`GeneralAccelerator`, `pth_qdq`) |
+| **Accel · Comm** | [`IEIAuto/autodrrt_comm`](https://github.com/IEIAuto/autodrrt_comm) | `@IEIAuto/maintainers` | High-performance communication (zero-copy IPC, multi-middleware benchmarks) |
+| **Accel · Sched** | [`IEIAuto/autodrrt_sched`](https://github.com/IEIAuto/autodrrt_sched) | `@IEIAuto/maintainers` | Distributed scheduling, CPU pinning, custom ROS 2 component containers |
+| **Drivers** | [`IEIAuto/autodrrt_driver`](https://github.com/IEIAuto/autodrrt_driver) | `@IEIAuto/maintainers` | Camera, LiDAR, Radar, IMU, CAN, serial, and HIL drivers |
+| **Dev Tools** | [`IEIAuto/autodrrt_tools`](https://github.com/IEIAuto/autodrrt_tools) | `@IEIAuto/maintainers` | Calibration, auto/manual annotation, map conversion, V2X, monitor, edge deploy |
+| **J6 Platform** | [`IEIAuto/autodrrt_j6`](https://github.com/IEIAuto/autodrrt_j6) | `@IEIAuto/maintainers` | Horizon Journey 6 (J6) platform adaptation, drivers, and BPU runtime samples |
 
 ### Quick Start (v4.0)
 
