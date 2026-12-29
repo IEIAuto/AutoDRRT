@@ -5,6 +5,10 @@ repositories:
     type: git
     url: https://github.com/IEIAuto/autodrrt_core.git
     version: main
+  middleware/autodrrt_middleware:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_middleware.git
+    version: main
   application/autodrrt_application:
     type: git
     url: https://github.com/IEIAuto/autodrrt_application.git
