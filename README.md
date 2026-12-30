@@ -20,10 +20,8 @@ Starting from v4.0, `IEIAuto/AutoDRRT` adopts a lightweight **meta-repository** 
 | Layer | Repository | Maintainer Team | Description |
 | :--- | :--- | :--- | :--- |
 | **Meta-Repo** | [`IEIAuto/AutoDRRT`](https://github.com/IEIAuto/AutoDRRT) | `@IEIAuto/maintainers` | `.repos` manifests, Ansible playbooks, docs, release orchestration |
-| **Base / Core** | [`IEIAuto/autodrrt_core`](https://github.com/IEIAuto/autodrrt_core) | `@IEIAuto/maintainers` | Core messages, common libraries, launch orchestration, simulator |
-| **Middleware** | [`IEIAuto/autodrrt_middleware`](https://github.com/IEIAuto/autodrrt_middleware) | `@IEIAuto/maintainers` | Shared middleware runtime distributions (`cyberrt_host` standalone Cyber RT) |
-| **System** | [`IEIAuto/autodrrt_system`](https://github.com/IEIAuto/autodrrt_system) | `@IEIAuto/maintainers` | Multi-SoC distributed computing, fault-tolerant ROS 2 (`ros2_opt`), system monitoring, time sync |
-| **Application** | [`IEIAuto/autodrrt_application`](https://github.com/IEIAuto/autodrrt_application) | `@IEIAuto/maintainers` | Perception (BEVDet / VLA / Autoware), localization, mapping, planning, control |
+| **Middleware** | [`IEIAuto/autodrrt_middleware`](https://github.com/IEIAuto/autodrrt_middleware) | `@IEIAuto/maintainers` | Optimized Autoware stack (`autoware_opt`: core + application/BEVDet/VLA) & `cyberrt_host` |
+| **System** | [`IEIAuto/autodrrt_system`](https://github.com/IEIAuto/autodrrt_system) | `@IEIAuto/maintainers` | Distributed & fault-tolerant ROS 2 (`ros2_opt`), system monitoring, time sync |
 | **Scene** | [`IEIAuto/autodrrt_scene`](https://github.com/IEIAuto/autodrrt_scene) | `@IEIAuto/maintainers` | Vehicle configurations, sensor kits, and scene parameters |
 | **Accel · Infer** | [`IEIAuto/autodrrt_infer`](https://github.com/IEIAuto/autodrrt_infer) | `@IEIAuto/maintainers` | Heterogeneous inference acceleration (`GeneralAccelerator`, `pth_qdq`) |
 | **Accel · Comm** | [`IEIAuto/autodrrt_comm`](https://github.com/IEIAuto/autodrrt_comm) | `@IEIAuto/maintainers` | High-performance communication (zero-copy IPC, multi-middleware benchmarks) |
