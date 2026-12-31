@@ -34,11 +34,11 @@ AutoDRRT 4.0 整体代码架构功能分为**开发工具层**、**性能加速�
 
 ### 3.1 AutoDRRT_Infer — 低延时推理引擎
 
-面向机器人和无人车场景的专用低延时推理引擎，实现感知模型推理加速。
+AutoDRRT_Infer：面向机器人和无人车场景的专用低延时推理引擎，实现感知模型推理加速。
 
 - **多模型支持**：支持 CNN / BEV / VLA 等多类推理模型，覆盖多类感知方案要求。
-- **计算延时低**：针对单 `batch_size`、低延时要求场景开发，计算延时达 100 ms 以内。
-- **多平台支持**：NVIDIA Jetson Orin / Thor 多设备支持。
+- **计算延时低**：针对单 `batch_size` / 低延时要求场景开发，计算延时达 100 ms 以内。
+- **多平台支持**：Jetson Orin / Thor 多设备支持。
 
 ![AutoDRRT_Infer 性能数据](docs/images/zh/infer_benchmark.png)
 

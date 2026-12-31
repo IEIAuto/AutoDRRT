@@ -36,11 +36,11 @@ The AutoDRRT 4.0 code base is organized into five layers — **Development Tools
 
 ### 3.1 AutoDRRT_Infer — Low-latency Inference Engine
 
-A dedicated low-latency inference engine for robots and autonomous vehicles that accelerates perception-model inference.
+AutoDRRT_Infer: A dedicated low-latency inference engine for robotics and autonomous driving scenarios that accelerates perception-model inference.
 
-- **Multi-model support**: CNN, BEV, VLA and other model families, covering a wide range of perception stacks.
-- **Low compute latency**: Built for single-`batch_size` / low-latency scenarios, with compute latency within 100 ms.
-- **Multi-platform support**: NVIDIA Jetson Orin / Thor and more.
+- **Multi-model support**: Supports CNN, BEV, VLA, and other model families, covering diverse perception stack requirements.
+- **Low compute latency**: Built for single-`batch_size` / low-latency scenarios, achieving compute latency within 100 ms.
+- **Multi-platform support**: Multi-device support for Jetson Orin / Thor.
 
 ![AutoDRRT_Infer benchmarks](docs/images/en/infer_benchmark.png)
 
