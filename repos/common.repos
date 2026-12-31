@@ -1,4 +1,4 @@
-# Platform-agnostic middleware, system, scene, and developer tool repositories
+# Platform-agnostic middleware, system, and developer tool repositories
 # For release/4.0, lock `version` to release tags or export exact SHAs via `vcs export --exact`.
 repositories:
   middleware/autodrrt_middleware:
@@ -8,10 +8,6 @@ repositories:
   system/autodrrt_system:
     type: git
     url: https://github.com/IEIAuto/autodrrt_system.git
-    version: main
-  scene/autodrrt_scene:
-    type: git
-    url: https://github.com/IEIAuto/autodrrt_scene.git
     version: main
   tools/autodrrt_tools:
     type: git
