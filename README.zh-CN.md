@@ -84,23 +84,12 @@ AutoDRRT_Infer：面向机器人和无人车场景的专用低延时推理引擎
 
 从 v4.0 起，`IEIAuto/AutoDRRT` 采用基于 [`vcs2l`](https://github.com/ros-infrastructure/vcs2l) 与 **Ansible** 的轻量级**主仓 + 多模块子仓**架构，支持按目标硬件平台（`orin_thor` / `j6`）与运行形态（`board` / `x86`）按需拉取代码与部署环境。
 
-> **需要历史 V3.0 单体仓库？** 请切换至 [`release/3.0`](https://github.com/IEIAuto/AutoDRRT/tree/release/3.0) 分支或 [`v3.0.0`](https://github.com/IEIAuto/AutoDRRT/tree/v3.0.0) 标签。
+> **其他分支说明**：
+> - [`release/3.0`](https://github.com/IEIAuto/AutoDRRT/tree/release/3.0) / [`v3.0.0`](https://github.com/IEIAuto/AutoDRRT/tree/v3.0.0)：历史 V3.0 单体仓库基线。
+> - [`factory_scene`](https://github.com/IEIAuto/AutoDRRT/tree/factory_scene)：适配无人小车的分支。
+> - [`2.1`](https://github.com/IEIAuto/AutoDRRT/tree/2.1)：适配 51Sim-One 仿真器的版本。
 
-### 4.1 仓库总览
-
-| 层级 | 仓库 | 说明 |
-| :--- | :--- | :--- |
-| **主仓（Meta-Repo）** | [`IEIAuto/AutoDRRT`](https://github.com/IEIAuto/AutoDRRT) | `repositories/*.repos` 清单、Ansible 环境脚本、平台配置与文档 |
-| **中间件层** | [`IEIAuto/autodrrt_middleware`](https://github.com/IEIAuto/autodrrt_middleware) | 优化版 Autoware（`autoware_opt`）、分布式与容错 ROS 2 栈（`ros2_opt`）及独立 Cyber RT（`cyberrt_host`） |
-| **系统功能层** | [`IEIAuto/autodrrt_system`](https://github.com/IEIAuto/autodrrt_system) | 系统健康监控（`node_state_monitor`、`autodrrt_system_monitor`）与时间同步 |
-| **加速 · 推理** | [`IEIAuto/autodrrt_infer`](https://github.com/IEIAuto/autodrrt_infer) | 低延时推理引擎（`model/{vla,bev,cnn}`、Alpamayo 1.5、BEVDet、GeneralAccelerator） |
-| **加速 · 通信** | [`IEIAuto/autodrrt_comm`](https://github.com/IEIAuto/autodrrt_comm) | 纯用户态真零拷贝通信中间件与多中间件性能基准 |
-| **加速 · 调度** | [`IEIAuto/autodrrt_sched`](https://github.com/IEIAuto/autodrrt_sched) | 两级异步 VLA 调度器（`pi05-async`）与实时 CPU 调度器（`cpu-schedul`） |
-| **数据驱动层** | [`IEIAuto/autodrrt_driver`](https://github.com/IEIAuto/autodrrt_driver) | 相机、激光雷达、毫米波雷达、IMU、CAN、串口与 HIL 驱动（Orin / Thor） |
-| **开发工具层** | [`IEIAuto/autodrrt_tools`](https://github.com/IEIAuto/autodrrt_tools) | 标定、自动/手动标注、地图转换（`x86/`）与部署巡检/绑核/V2X 工具（`board/`） |
-| **J6 平台** | [`IEIAuto/autodrrt_j6`](https://github.com/IEIAuto/autodrrt_j6) | 地平线征程 6（J6E / J6M）五层板端代码与 X86 工具链说明 |
-
-### 4.2 一键拉取与工作区构建
+### 4.1 一键拉取与工作区构建
 
 #### 第 1 步：克隆主仓
 
@@ -147,7 +136,7 @@ source install/setup.bash
 
 > 非 `colcon` 构建的子工程（如基于 Bazel 的 `cyberrt_host`、独立编译的 `ros2_opt` 源码树、J6 板端脚本等）均已放置 `COLCON_IGNORE`，请按各自子仓 README 中的构建指引单独编译。
 
-### 4.3 独立模块快速入口
+### 4.2 独立模块快速入口
 
 - **低延时推理引擎（`autodrrt_infer`）**：见 [`IEIAuto/autodrrt_infer`](https://github.com/IEIAuto/autodrrt_infer/blob/main/README_zh-CN.md)（Jetson AGX Thor Alpamayo 1.5 容器启动与 BEV/CNN 推理）。
 - **高性能零拷贝通信（`autodrrt_comm`）**：见 [`IEIAuto/autodrrt_comm`](https://github.com/IEIAuto/autodrrt_comm/blob/main/README.zh-CN.md)（3 分钟安装社区版 SDK、1 KiB–16 MiB 延时基准测试与 ROS 2 示例）。
