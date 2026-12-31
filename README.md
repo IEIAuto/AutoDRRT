@@ -22,7 +22,6 @@ Starting from v4.0, `IEIAuto/AutoDRRT` adopts a lightweight **meta-repository** 
 | **Meta-Repo** | [`IEIAuto/AutoDRRT`](https://github.com/IEIAuto/AutoDRRT) | `@IEIAuto/maintainers` | `.repos` manifests, Ansible playbooks, docs, release orchestration |
 | **Middleware** | [`IEIAuto/autodrrt_middleware`](https://github.com/IEIAuto/autodrrt_middleware) | `@IEIAuto/maintainers` | Optimized Autoware stack (`autoware_opt`: core + application/BEVDet/VLA) & `cyberrt_host` |
 | **System** | [`IEIAuto/autodrrt_system`](https://github.com/IEIAuto/autodrrt_system) | `@IEIAuto/maintainers` | Distributed & fault-tolerant ROS 2 (`ros2_opt`), system monitoring, time sync |
-| **Scene** | [`IEIAuto/autodrrt_scene`](https://github.com/IEIAuto/autodrrt_scene) | `@IEIAuto/maintainers` | Vehicle configurations, sensor kits, and scene parameters |
 | **Accel · Infer** | [`IEIAuto/autodrrt_infer`](https://github.com/IEIAuto/autodrrt_infer) | `@IEIAuto/maintainers` | Heterogeneous inference acceleration (`GeneralAccelerator`, `pth_qdq`) |
 | **Accel · Comm** | [`IEIAuto/autodrrt_comm`](https://github.com/IEIAuto/autodrrt_comm) | `@IEIAuto/maintainers` | High-performance communication (zero-copy IPC, multi-middleware benchmarks) |
 | **Accel · Sched** | [`IEIAuto/autodrrt_sched`](https://github.com/IEIAuto/autodrrt_sched) | `@IEIAuto/maintainers` | Two-level asynchronous inference scheduler (`pi05_async`; V3.0 scheduling preserved on `release/3.0`) |
