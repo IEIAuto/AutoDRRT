@@ -86,23 +86,12 @@ Full upgrade for the Horizon J6 platform, providing an SDK and toolchain for rap
 
 Starting from v4.0, `IEIAuto/AutoDRRT` adopts a lightweight **meta-repository** layout powered by [`vcs2l`](https://github.com/ros-infrastructure/vcs2l) and **Ansible**, allowing you to pull only the repositories needed for your target platform (`orin_thor` or `j6`, `board` or `x86`).
 
-> **Looking for the legacy V3.0 monolithic repository?** Check out branch [`release/3.0`](https://github.com/IEIAuto/AutoDRRT/tree/release/3.0) or tag [`v3.0.0`](https://github.com/IEIAuto/AutoDRRT/tree/v3.0.0).
+> **Other Branches**:
+> - [`release/3.0`](https://github.com/IEIAuto/AutoDRRT/tree/release/3.0) / [`v3.0.0`](https://github.com/IEIAuto/AutoDRRT/tree/v3.0.0): Legacy V3.0 monolithic repository baseline.
+> - [`factory_scene`](https://github.com/IEIAuto/AutoDRRT/tree/factory_scene): Branch adapted for unmanned vehicles (UGV).
+> - [`2.1`](https://github.com/IEIAuto/AutoDRRT/tree/2.1): Version adapted for the 51Sim-One simulator.
 
-### 4.1 Module Repositories
-
-| Layer | Repository | Description |
-| :--- | :--- | :--- |
-| **Meta-Repo** | [`IEIAuto/AutoDRRT`](https://github.com/IEIAuto/AutoDRRT) | `repositories/*.repos` manifests, Ansible playbooks, environment profiles, docs |
-| **Middleware** | [`IEIAuto/autodrrt_middleware`](https://github.com/IEIAuto/autodrrt_middleware) | Optimized Autoware (`autoware_opt`), distributed & fault-tolerant ROS 2 (`ros2_opt`), and Cyber RT (`cyberrt_host`) |
-| **System** | [`IEIAuto/autodrrt_system`](https://github.com/IEIAuto/autodrrt_system) | System diagnostic monitors (`node_state_monitor`, `autodrrt_system_monitor`) and time sync |
-| **Accel · Infer** | [`IEIAuto/autodrrt_infer`](https://github.com/IEIAuto/autodrrt_infer) | Low-latency inference engine (`model/{vla,bev,cnn}`, Alpamayo 1.5, BEVDet, GeneralAccelerator) |
-| **Accel · Comm** | [`IEIAuto/autodrrt_comm`](https://github.com/IEIAuto/autodrrt_comm) | True zero-copy user-space communication middleware & multi-middleware benchmarks |
-| **Accel · Sched** | [`IEIAuto/autodrrt_sched`](https://github.com/IEIAuto/autodrrt_sched) | Two-level asynchronous VLA scheduler (`pi05-async`) & real-time CPU scheduler (`cpu-schedul`) |
-| **Drivers** | [`IEIAuto/autodrrt_driver`](https://github.com/IEIAuto/autodrrt_driver) | Camera, LiDAR, Radar, IMU, CAN, serial, and HIL drivers (Orin / Thor) |
-| **Dev Tools** | [`IEIAuto/autodrrt_tools`](https://github.com/IEIAuto/autodrrt_tools) | Calibration, auto/manual annotation, map conversion (`x86/`), deploy/perf/V2X tools (`board/`) |
-| **J6 Platform** | [`IEIAuto/autodrrt_j6`](https://github.com/IEIAuto/autodrrt_j6) | Horizon Journey 6 (J6E / J6M) 5-layer board stack & X86 toolchain overview |
-
-### 4.2 Clone & Set Up Workspace
+### 4.1 Clone & Set Up Workspace
 
 #### Step 1: Clone the Meta-Repository
 
@@ -149,7 +138,7 @@ source install/setup.bash
 
 > Non-colcon sub-projects (such as `cyberrt_host` using Bazel, `ros2_opt` standalone ROS 2 tree, and `autodrrt_j6` board scripts) include `COLCON_IGNORE` markers and follow the build instructions in their respective repository READMEs.
 
-### 4.3 Standalone Module Guides
+### 4.2 Standalone Module Guides
 
 - **Inference Engine (`autodrrt_infer`)**: See [`IEIAuto/autodrrt_infer`](https://github.com/IEIAuto/autodrrt_infer) for Jetson AGX Thor Alpamayo 1.5 Docker quick start and BEV/CNN benchmarks.
 - **Zero-Copy Communication (`autodrrt_comm`)**: See [`IEIAuto/autodrrt_comm`](https://github.com/IEIAuto/autodrrt_comm) for the 3-minute SDK installation, 1 KiB–16 MiB latency sweep, and ROS 2 examples.
