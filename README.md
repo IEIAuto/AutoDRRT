@@ -93,8 +93,8 @@ Starting from v4.0, `IEIAuto/AutoDRRT` adopts a lightweight **meta-repository** 
 | Layer | Repository | Description |
 | :--- | :--- | :--- |
 | **Meta-Repo** | [`IEIAuto/AutoDRRT`](https://github.com/IEIAuto/AutoDRRT) | `.repos` manifests, Ansible playbooks, environment profiles, docs |
-| **Middleware** | [`IEIAuto/autodrrt_middleware`](https://github.com/IEIAuto/autodrrt_middleware) | Optimized Autoware stack (`autoware_opt`) & standalone Cyber RT (`cyberrt_host`) |
-| **System** | [`IEIAuto/autodrrt_system`](https://github.com/IEIAuto/autodrrt_system) | Distributed & fault-tolerant ROS 2 (`ros2_opt`), diagnostic monitors, time sync |
+| **Middleware** | [`IEIAuto/autodrrt_middleware`](https://github.com/IEIAuto/autodrrt_middleware) | Optimized Autoware (`autoware_opt`), distributed & fault-tolerant ROS 2 (`ros2_opt`), and Cyber RT (`cyberrt_host`) |
+| **System** | [`IEIAuto/autodrrt_system`](https://github.com/IEIAuto/autodrrt_system) | System diagnostic monitors (`node_state_monitor`, `autodrrt_system_monitor`) and time sync |
 | **Accel · Infer** | [`IEIAuto/autodrrt_infer`](https://github.com/IEIAuto/autodrrt_infer) | Low-latency inference engine (`model/{vla,bev,cnn}`, Alpamayo 1.5, BEVDet, GeneralAccelerator) |
 | **Accel · Comm** | [`IEIAuto/autodrrt_comm`](https://github.com/IEIAuto/autodrrt_comm) | True zero-copy user-space communication middleware & multi-middleware benchmarks |
 | **Accel · Sched** | [`IEIAuto/autodrrt_sched`](https://github.com/IEIAuto/autodrrt_sched) | Two-level asynchronous VLA scheduler (`pi05-async`) & real-time CPU scheduler (`cpu-schedul`) |

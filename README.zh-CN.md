@@ -91,8 +91,8 @@ AutoDRRT 4.0 整体代码架构功能分为**开发工具层**、**性能加速�
 | 层级 | 仓库 | 说明 |
 | :--- | :--- | :--- |
 | **主仓（Meta-Repo）** | [`IEIAuto/AutoDRRT`](https://github.com/IEIAuto/AutoDRRT) | `.repos` 清单、Ansible 环境脚本、平台配置与文档 |
-| **中间件层** | [`IEIAuto/autodrrt_middleware`](https://github.com/IEIAuto/autodrrt_middleware) | 优化版 Autoware 栈（`autoware_opt`）与独立 Cyber RT 运行时（`cyberrt_host`） |
-| **系统功能层** | [`IEIAuto/autodrrt_system`](https://github.com/IEIAuto/autodrrt_system) | 分布式与容错 ROS 2 栈（`ros2_opt`）、系统状态监控、时间同步 |
+| **中间件层** | [`IEIAuto/autodrrt_middleware`](https://github.com/IEIAuto/autodrrt_middleware) | 优化版 Autoware（`autoware_opt`）、分布式与容错 ROS 2 栈（`ros2_opt`）及独立 Cyber RT（`cyberrt_host`） |
+| **系统功能层** | [`IEIAuto/autodrrt_system`](https://github.com/IEIAuto/autodrrt_system) | 系统健康监控（`node_state_monitor`、`autodrrt_system_monitor`）与时间同步 |
 | **加速 · 推理** | [`IEIAuto/autodrrt_infer`](https://github.com/IEIAuto/autodrrt_infer) | 低延时推理引擎（`model/{vla,bev,cnn}`、Alpamayo 1.5、BEVDet、GeneralAccelerator） |
 | **加速 · 通信** | [`IEIAuto/autodrrt_comm`](https://github.com/IEIAuto/autodrrt_comm) | 纯用户态真零拷贝通信中间件与多中间件性能基准 |
 | **加速 · 调度** | [`IEIAuto/autodrrt_sched`](https://github.com/IEIAuto/autodrrt_sched) | 两级异步 VLA 调度器（`pi05-async`）与实时 CPU 调度器（`cpu-schedul`） |
