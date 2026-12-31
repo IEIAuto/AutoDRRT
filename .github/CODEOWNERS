@@ -1,7 +1,7 @@
 # AutoDRRT meta-repository Code Owners
 *                  @IEIAuto/maintainers
 /.github/          @IEIAuto/maintainers
-/repos/            @IEIAuto/maintainers
+/repositories/     @IEIAuto/maintainers
 /ansible/          @IEIAuto/maintainers
 /env/              @IEIAuto/maintainers
 /scripts/          @IEIAuto/maintainers

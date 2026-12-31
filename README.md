@@ -92,7 +92,7 @@ Starting from v4.0, `IEIAuto/AutoDRRT` adopts a lightweight **meta-repository** 
 
 | Layer | Repository | Description |
 | :--- | :--- | :--- |
-| **Meta-Repo** | [`IEIAuto/AutoDRRT`](https://github.com/IEIAuto/AutoDRRT) | `.repos` manifests, Ansible playbooks, environment profiles, docs |
+| **Meta-Repo** | [`IEIAuto/AutoDRRT`](https://github.com/IEIAuto/AutoDRRT) | `repositories/*.repos` manifests, Ansible playbooks, environment profiles, docs |
 | **Middleware** | [`IEIAuto/autodrrt_middleware`](https://github.com/IEIAuto/autodrrt_middleware) | Optimized Autoware (`autoware_opt`), distributed & fault-tolerant ROS 2 (`ros2_opt`), and Cyber RT (`cyberrt_host`) |
 | **System** | [`IEIAuto/autodrrt_system`](https://github.com/IEIAuto/autodrrt_system) | System diagnostic monitors (`node_state_monitor`, `autodrrt_system_monitor`) and time sync |
 | **Accel · Infer** | [`IEIAuto/autodrrt_infer`](https://github.com/IEIAuto/autodrrt_infer) | Low-latency inference engine (`model/{vla,bev,cnn}`, Alpamayo 1.5, BEVDet, GeneralAccelerator) |
@@ -128,16 +128,14 @@ Choose your target `--platform` (`orin_thor` or `j6`) and `--target` (`board` or
 #### Step 3: Import Module Repositories into `src/`
 
 ```bash
-# Orin / Thor on-board workspace
+# Orin / Thor on-board workspace (repositories/orin_thor_board.repos)
 ./scripts/import_repos.sh --platform orin_thor --target board
 
-# Orin / Thor x86 development / simulation workspace
+# Orin / Thor x86 development & calibration tools (repositories/orin_thor_x86.repos)
 ./scripts/import_repos.sh --platform orin_thor --target x86
 
-# Horizon J6 on-board workspace
-./scripts/import_repos.sh --platform j6 --target board
-
-# Add --with-third-party if you also need upstream Autoware / sensor third-party packages
+# Horizon J6 workspace (repositories/j6.repos)
+./scripts/import_repos.sh --platform j6
 ```
 
 #### Step 4: Build ROS 2 Packages (`colcon`)

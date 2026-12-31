@@ -90,7 +90,7 @@ AutoDRRT_Infer：面向机器人和无人车场景的专用低延时推理引擎
 
 | 层级 | 仓库 | 说明 |
 | :--- | :--- | :--- |
-| **主仓（Meta-Repo）** | [`IEIAuto/AutoDRRT`](https://github.com/IEIAuto/AutoDRRT) | `.repos` 清单、Ansible 环境脚本、平台配置与文档 |
+| **主仓（Meta-Repo）** | [`IEIAuto/AutoDRRT`](https://github.com/IEIAuto/AutoDRRT) | `repositories/*.repos` 清单、Ansible 环境脚本、平台配置与文档 |
 | **中间件层** | [`IEIAuto/autodrrt_middleware`](https://github.com/IEIAuto/autodrrt_middleware) | 优化版 Autoware（`autoware_opt`）、分布式与容错 ROS 2 栈（`ros2_opt`）及独立 Cyber RT（`cyberrt_host`） |
 | **系统功能层** | [`IEIAuto/autodrrt_system`](https://github.com/IEIAuto/autodrrt_system) | 系统健康监控（`node_state_monitor`、`autodrrt_system_monitor`）与时间同步 |
 | **加速 · 推理** | [`IEIAuto/autodrrt_infer`](https://github.com/IEIAuto/autodrrt_infer) | 低延时推理引擎（`model/{vla,bev,cnn}`、Alpamayo 1.5、BEVDet、GeneralAccelerator） |
@@ -126,16 +126,14 @@ cd AutoDRRT
 #### 第 3 步：通过 `vcs2l` 拉取对应子仓到 `src/`
 
 ```bash
-# Orin / Thor 板端工作区
+# Orin / Thor 板端工作区（repositories/orin_thor_board.repos）
 ./scripts/import_repos.sh --platform orin_thor --target board
 
-# Orin / Thor x86 开发与仿真工作区
+# Orin / Thor x86 开发与标定工具（repositories/orin_thor_x86.repos）
 ./scripts/import_repos.sh --platform orin_thor --target x86
 
-# 地平线 J6 板端工作区
-./scripts/import_repos.sh --platform j6 --target board
-
-# 如需同时拉取上游 Autoware / 传感器第三方依赖，可追加 --with-third-party
+# 地平线 J6 工作区（repositories/j6.repos）
+./scripts/import_repos.sh --platform j6
 ```
 
 #### 第 4 步：编译 ROS 2 工作区（`colcon`）
