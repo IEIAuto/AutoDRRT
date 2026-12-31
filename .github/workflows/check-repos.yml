@@ -3,7 +3,7 @@ name: Validate vcs2l .repos files
 on:
   pull_request:
     paths:
-      - "repos/**"
+      - "repositories/**"
       - "scripts/import_repos.sh"
       - ".github/workflows/check-repos.yml"
   push:
@@ -11,7 +11,7 @@ on:
       - main
       - "release/*"
     paths:
-      - "repos/**"
+      - "repositories/**"
 
 jobs:
   validate-repos:
@@ -34,9 +34,9 @@ jobs:
           import glob, sys, yaml
 
           errors = []
-          files = sorted(glob.glob("repos/**/*.repos", recursive=True))
+          files = sorted(glob.glob("repositories/**/*.repos", recursive=True))
           if not files:
-              errors.append("No .repos files found under repos/")
+              errors.append("No .repos files found under repositories/")
 
           for path in files:
               try:

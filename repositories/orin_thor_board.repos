@@ -1,0 +1,30 @@
+# NVIDIA Jetson Orin / Thor on-board module repositories (all IEIAuto modules except AutoDRRT & autodrrt_tools)
+repositories:
+  middleware/autodrrt_middleware:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_middleware.git
+    version: main
+  system/autodrrt_system:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_system.git
+    version: main
+  accel/autodrrt_infer:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_infer.git
+    version: main
+  accel/autodrrt_comm:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_comm.git
+    version: main
+  accel/autodrrt_sched:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_sched.git
+    version: main
+  driver/autodrrt_driver:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_driver.git
+    version: main
+  platform/j6/autodrrt_j6:
+    type: git
+    url: https://github.com/IEIAuto/autodrrt_j6.git
+    version: main

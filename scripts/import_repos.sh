@@ -8,7 +8,6 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 PLATFORM="orin_thor"     # orin_thor | j6
 TARGET="board"           # board | x86
 SRC_DIR="${REPO_ROOT}/src"
-WITH_THIRD_PARTY=0
 FORCE_IMPORT=0
 EXPORT_EXACT=""
 
@@ -21,18 +20,17 @@ Usage:
 
 Options:
   --platform <orin_thor|j6>    Target platform (default: orin_thor)
-  --target <board|x86>         Target environment (default: board)
+  --target <board|x86>         Target environment (default: board; ignored for j6)
   --src <dir>                  Target workspace src directory (default: ./src)
-  --with-third-party           Also import repos/third_party.repos
   --force                      Pass --force to vcs import (overwrite existing dirs)
   --export-exact <out.repos>   Export locked exact commit SHAs from <src> instead of importing
   -h, --help                   Show this help message
 
 Examples:
   ./scripts/import_repos.sh --platform orin_thor --target board
-  ./scripts/import_repos.sh --platform orin_thor --target x86 --with-third-party
-  ./scripts/import_repos.sh --platform j6 --target board
-  ./scripts/import_repos.sh --export-exact repos/release/v4.0.0-orin_thor-board.repos
+  ./scripts/import_repos.sh --platform orin_thor --target x86
+  ./scripts/import_repos.sh --platform j6
+  ./scripts/import_repos.sh --export-exact repositories/release/v4.0.1-orin_thor-board.repos
 EOF
 }
 
@@ -49,10 +47,6 @@ while [[ $# -gt 0 ]]; do
     --src)
       SRC_DIR="${2:?Missing value for --src}"
       shift 2
-      ;;
-    --with-third-party)
-      WITH_THIRD_PARTY=1
-      shift
       ;;
     --force)
       FORCE_IMPORT=1
@@ -96,22 +90,15 @@ case "${TARGET}" in
   *) echo "Unsupported --target: ${TARGET}" >&2; exit 1 ;;
 esac
 
-REPOS_LIST=("${REPO_ROOT}/repos/common.repos")
-
+REPOS_LIST=()
 if [[ "${PLATFORM}" == "orin_thor" ]]; then
-  REPOS_LIST+=("${REPO_ROOT}/repos/orin_thor_x86.repos")
   if [[ "${TARGET}" == "board" ]]; then
-    REPOS_LIST+=("${REPO_ROOT}/repos/orin_thor_board.repos")
+    REPOS_LIST+=("${REPO_ROOT}/repositories/orin_thor_board.repos")
+  else
+    REPOS_LIST+=("${REPO_ROOT}/repositories/orin_thor_x86.repos")
   fi
 elif [[ "${PLATFORM}" == "j6" ]]; then
-  REPOS_LIST+=("${REPO_ROOT}/repos/j6_x86.repos")
-  if [[ "${TARGET}" == "board" ]]; then
-    REPOS_LIST+=("${REPO_ROOT}/repos/j6_board.repos")
-  fi
-fi
-
-if [[ "${WITH_THIRD_PARTY}" -eq 1 ]]; then
-  REPOS_LIST+=("${REPO_ROOT}/repos/third_party.repos")
+  REPOS_LIST+=("${REPO_ROOT}/repositories/j6.repos")
 fi
 
 mkdir -p "${SRC_DIR}"
@@ -123,8 +110,8 @@ fi
 
 for rfile in "${REPOS_LIST[@]}"; do
   if [[ ! -f "${rfile}" ]]; then
-    echo "Warning: repos file not found, skipping: ${rfile}" >&2
-    continue
+    echo "Error: repos file not found: ${rfile}" >&2
+    exit 1
   fi
   echo "[import_repos] Importing ${rfile} -> ${SRC_DIR}"
   vcs "${VCS_ARGS[@]}" < "${rfile}"
