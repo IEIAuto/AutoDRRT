@@ -7,9 +7,19 @@
       - geographiclib-tools
     state: present
 
+- name: Detect PEP 668 EXTERNALLY-MANAGED Python environment
+  ansible.builtin.find:
+    paths: /usr/lib
+    patterns: EXTERNALLY-MANAGED
+    recurse: true
+    depth: 2
+  register: pep668_marker
+  check_mode: false
+
 - name: Install pre-commit and gdown
   ansible.builtin.pip:
     name:
       - pre-commit
       - gdown
     state: present
+    extra_args: "{{ '--break-system-packages' if (pep668_marker.matched | default(0) > 0) else omit }}"
