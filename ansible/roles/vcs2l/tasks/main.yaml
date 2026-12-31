@@ -8,7 +8,17 @@
     state: present
     update_cache: true
 
+- name: Detect PEP 668 EXTERNALLY-MANAGED Python environment
+  ansible.builtin.find:
+    paths: /usr/lib
+    patterns: EXTERNALLY-MANAGED
+    recurse: true
+    depth: 2
+  register: pep668_marker
+  check_mode: false
+
 - name: Install vcs2l (vcstool successor)
   ansible.builtin.pip:
     name: vcs2l
     state: present
+    extra_args: "{{ '--break-system-packages' if (pep668_marker.matched | default(0) > 0) else omit }}"
