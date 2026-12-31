@@ -157,7 +157,6 @@ source install/setup.bash
 - **Cyber RT 运行时（`autodrrt_middleware`）**：见 [`IEIAuto/autodrrt_middleware`](https://github.com/IEIAuto/autodrrt_middleware/blob/main/README.zh-CN.md)（ARM64 / x86_64 原生 Bazel 编译与 `.deb` 打包）。
 - **地平线 J6 平台（`autodrrt_j6`）**：见 [`IEIAuto/autodrrt_j6`](https://github.com/IEIAuto/autodrrt_j6/blob/main/README.zh-CN.md)（J6 板端五层部署与 X86 工具链获取方式）。
 
-## 5. 维护与贡献
+## 5. 更多文档
 
-- 由 `@IEIAuto/maintainers` 统一维护，所有代码与文档变更请通过功能分支与 Pull Request 提交。
-- 更多历史安装、仿真与实车部署教程见 [`docs/en/`](docs/en/)。
+更多历史安装、仿真与实车部署教程见 [`docs/en/`](docs/en/)。

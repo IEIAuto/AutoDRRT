@@ -159,7 +159,6 @@ source install/setup.bash
 - **Cyber RT Host Runtime (`autodrrt_middleware`)**: See [`IEIAuto/autodrrt_middleware/cyberrt_host`](https://github.com/IEIAuto/autodrrt_middleware/tree/main/cyberrt_host) for native ARM64/x86_64 Bazel build and `.deb` packaging.
 - **Horizon J6 (`autodrrt_j6`)**: See [`IEIAuto/autodrrt_j6`](https://github.com/IEIAuto/autodrrt_j6) for J6 board deployment and X86 toolchain contact details.
 
-## 5. License & Maintainers
+## 5. Documentation
 
-- Maintained by `@IEIAuto/maintainers`. All contributions must be submitted via feature branches and Pull Requests.
-- For detailed legacy installation, simulation, and hardware guides, see [`docs/en/`](docs/en/).
+For detailed legacy installation, simulation, and hardware guides, see [`docs/en/`](docs/en/).
